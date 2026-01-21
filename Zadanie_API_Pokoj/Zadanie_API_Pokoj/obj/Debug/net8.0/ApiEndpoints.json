@@ -1,0 +1,129 @@
+[
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.AuthController",
+    "Method": "Login",
+    "RelativePath": "api/auth/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Zadanie_API_Pokoj.Dto.Auth.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Zadanie_API_Pokoj.Dto.Auth.RegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Get",
+    "RelativePath": "api/Pokoje",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Post",
+    "RelativePath": "api/Pokoje",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "przeslanyPokoj",
+        "Type": "Zadanie_API_Pokoj.Dto.CreatePokojDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Get",
+    "RelativePath": "api/Pokoje/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Put",
+    "RelativePath": "api/Pokoje/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      },
+      {
+        "Name": "przeslanyPokoj",
+        "Type": "Zadanie_API_Pokoj.Dto.UpdatePokojDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Delete",
+    "RelativePath": "api/Pokoje/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Search",
+    "RelativePath": "api/Pokoje/search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
