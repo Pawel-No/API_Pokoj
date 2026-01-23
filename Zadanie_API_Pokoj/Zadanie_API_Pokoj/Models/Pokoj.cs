@@ -10,5 +10,8 @@ namespace Zadanie_API_Pokoj.Models
         public string Nazwa { get; set; } = string.Empty;
         [StringLength(1000)]
         public string? Opis { get; set; }
+
+        public ICollection<Przedmiot> Przedmioty { get; set; } = new List<Przedmiot>();
+        public ICollection<Dokument> Dokumenty { get; set; } = new List<Dokument>();
     }
 }

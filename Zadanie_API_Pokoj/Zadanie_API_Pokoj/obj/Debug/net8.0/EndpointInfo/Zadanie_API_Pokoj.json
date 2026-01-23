@@ -212,6 +212,64 @@
           }
         }
       }
+    },
+    "/api/Pokoje/{id}/zawartosc": {
+      "get": {
+        "tags": [
+          "Pokoje"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Pokoje/with": {
+      "get": {
+        "tags": [
+          "Pokoje"
+        ],
+        "parameters": [
+          {
+            "name": "maPrzedmioty",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "maDokumenty",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "zKategoriaPrzedmiotow",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {

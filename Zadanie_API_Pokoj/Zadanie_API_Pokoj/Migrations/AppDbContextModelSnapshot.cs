@@ -220,6 +220,36 @@ namespace Zadanie_API_Pokoj.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Dokument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid?>("PokojId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("PrzedmiotId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TypPliku")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PokojId");
+
+                    b.HasIndex("PrzedmiotId");
+
+                    b.ToTable("Dokumenty");
+                });
+
             modelBuilder.Entity("Zadanie_API_Pokoj.Models.Pokoj", b =>
                 {
                     b.Property<Guid>("Id")
@@ -238,6 +268,31 @@ namespace Zadanie_API_Pokoj.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Pokoje");
+                });
+
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Przedmiot", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Kategoria")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Nazwa")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("PokojId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PokojId");
+
+                    b.ToTable("Przedmioty");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -289,6 +344,46 @@ namespace Zadanie_API_Pokoj.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Dokument", b =>
+                {
+                    b.HasOne("Zadanie_API_Pokoj.Models.Pokoj", "Pokoj")
+                        .WithMany("Dokumenty")
+                        .HasForeignKey("PokojId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Zadanie_API_Pokoj.Models.Przedmiot", "Przedmiot")
+                        .WithMany("Dokumenty")
+                        .HasForeignKey("PrzedmiotId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Pokoj");
+
+                    b.Navigation("Przedmiot");
+                });
+
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Przedmiot", b =>
+                {
+                    b.HasOne("Zadanie_API_Pokoj.Models.Pokoj", "Pokoj")
+                        .WithMany("Przedmioty")
+                        .HasForeignKey("PokojId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Pokoj");
+                });
+
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Pokoj", b =>
+                {
+                    b.Navigation("Dokumenty");
+
+                    b.Navigation("Przedmioty");
+                });
+
+            modelBuilder.Entity("Zadanie_API_Pokoj.Models.Przedmiot", b =>
+                {
+                    b.Navigation("Dokumenty");
                 });
 #pragma warning restore 612, 618
         }

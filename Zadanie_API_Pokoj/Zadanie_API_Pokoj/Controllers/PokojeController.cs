@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Zadanie_API_Pokoj.Data;
 using Zadanie_API_Pokoj.Dto;
 using Zadanie_API_Pokoj.Models;
@@ -25,8 +26,10 @@ namespace Zadanie_API_Pokoj.Controllers
             {
                 Id = pokoj.Id,
                 Nazwa = pokoj.Nazwa,
-                Opis = pokoj.Opis
-            });
+                Opis = pokoj.Opis,
+                LiczbaPrzedmiotow = pokoj.Przedmioty.Count(),
+                LiczbaDokumentow = pokoj.Dokumenty.Count()
+            }).ToList();
             return Ok(pokojeDto);
         }
 
@@ -34,17 +37,23 @@ namespace Zadanie_API_Pokoj.Controllers
         [HttpGet("{id}")]
         public IActionResult Get(Guid id)
         {
-            var pokoj = _context.Pokoje.SingleOrDefault(x => x.Id == id);
-            if(pokoj == null)
+            var pokojDto = _context.Pokoje
+                .Where(pokoj => pokoj.Id == id)
+                .Select(pokoj => new PokojDto
+                {
+                    Id = pokoj.Id,
+                    Nazwa = pokoj.Nazwa,
+                    Opis = pokoj.Opis,
+                    LiczbaPrzedmiotow = pokoj.Przedmioty.Count(),
+                    LiczbaDokumentow = pokoj.Dokumenty.Count()
+                })
+                .SingleOrDefault();
+
+            if (pokojDto == null)
             {
                 return NotFound();
             }
-            var pokojDto = new PokojDto
-            {
-                Id = pokoj.Id,
-                Nazwa = pokoj.Nazwa,
-                Opis = pokoj.Opis
-            };
+
             return Ok(pokojDto);
         }
 
@@ -61,8 +70,10 @@ namespace Zadanie_API_Pokoj.Controllers
             {
                 Id = pokoj.Id,
                 Nazwa = pokoj.Nazwa,
-                Opis = pokoj.Opis
-            });
+                Opis = pokoj.Opis,
+                LiczbaPrzedmiotow = pokoj.Przedmioty.Count(),
+                LiczbaDokumentow = pokoj.Dokumenty.Count()
+            }).ToList();
             return Ok(pokojeDto);
 
         }
@@ -82,7 +93,9 @@ namespace Zadanie_API_Pokoj.Controllers
             {
                 Id = pokoj.Id,
                 Nazwa = pokoj.Nazwa,
-                Opis = pokoj.Opis
+                Opis = pokoj.Opis,
+                LiczbaPrzedmiotow = pokoj.Przedmioty.Count(),
+                LiczbaDokumentow = pokoj.Dokumenty.Count()
             };
             return Created($"api/pokoje/{pokojDto.Id}", pokojDto);
         }
@@ -118,6 +131,80 @@ namespace Zadanie_API_Pokoj.Controllers
             _context.Pokoje.Remove(pokoj);
             _context.SaveChanges();
             return NoContent();
+        }
+
+        // Rozszerzenie API
+
+        [Authorize]
+        [HttpGet("{id}/zawartosc")]
+        public IActionResult GetZawartosc(Guid id)
+        {
+            var pokoj = _context.Pokoje
+                .Include(x => x.Przedmioty)
+                .Include(x => x.Dokumenty)
+                .SingleOrDefault(x => x.Id == id);
+            if (pokoj == null)
+            {
+                return NotFound();
+            }
+            var pokojDto = new PokojZawartoscDto
+            {
+                Id = pokoj.Id,
+                Nazwa = pokoj.Nazwa,
+                Opis = pokoj.Opis,
+
+                Przedmioty = pokoj.Przedmioty.Select(p => new PrzedmiotDto
+                {
+                    Id = p.Id,
+                    Nazwa = p.Nazwa,
+                    Kategoria = p.Kategoria
+                }).ToList(),
+
+                Dokumenty = pokoj.Dokumenty.Select(d => new DokumentDto
+                {
+                    Id = d.Id,
+                    Nazwa = d.Nazwa,
+                    TypPliku = d.TypPliku,
+                    PrzedmiotId = d.PrzedmiotId
+                }).ToList(),
+
+                LiczbaPrzedmiotow = pokoj.Przedmioty.Count,
+                LiczbaDokumentow = pokoj.Dokumenty.Count
+            };
+            return Ok(pokojDto);
+        }
+
+        [Authorize]
+        [HttpGet("with")]
+        public IActionResult Filtrowanie([FromQuery] bool? maPrzedmioty, [FromQuery] bool? maDokumenty, [FromQuery] string? zKategoriaPrzedmiotow)
+        {
+            IQueryable<Pokoj> pokoje = _context.Pokoje;
+
+            if(maPrzedmioty == true)
+            {
+                pokoje = pokoje.Where(p => p.Przedmioty.Any());
+            }
+
+            if(maDokumenty == true)
+            {
+                pokoje = pokoje.Where(p => p.Dokumenty.Any());
+            }
+
+            if(!string.IsNullOrWhiteSpace(zKategoriaPrzedmiotow))
+            {
+                pokoje = pokoje.Where(p => p.Przedmioty.Any(prz => prz.Kategoria == zKategoriaPrzedmiotow));
+            }
+
+            var PokojeDto = pokoje.Select(pokoj => new PokojDto
+            {
+                Id = pokoj.Id,
+                Nazwa = pokoj.Nazwa,
+                Opis = pokoj.Opis,
+                LiczbaPrzedmiotow = pokoj.Przedmioty.Count(),
+                LiczbaDokumentow = pokoj.Dokumenty.Count()
+            }).ToList();
+
+            return Ok(PokojeDto);
         }
     }
 }

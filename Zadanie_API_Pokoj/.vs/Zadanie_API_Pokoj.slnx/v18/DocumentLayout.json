@@ -1,12 +1,37 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\pawel\\source\\repos\\Zadanie_API_Pokoj\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7DAEADF2-FFDB-0E9B-B79C-88846DCB530A}|Zadanie_API_Pokoj\\Zadanie_API_Pokoj.csproj|c:\\users\\pawel\\source\\repos\\zadanie_api_pokoj\\zadanie_api_pokoj\\controllers\\pokojecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7DAEADF2-FFDB-0E9B-B79C-88846DCB530A}|Zadanie_API_Pokoj\\Zadanie_API_Pokoj.csproj|solutionrelative:zadanie_api_pokoj\\controllers\\pokojecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PokojeController.cs",
+              "DocumentMoniker": "C:\\Users\\pawel\\source\\repos\\Zadanie_API_Pokoj\\Zadanie_API_Pokoj\\Controllers\\PokojeController.cs",
+              "RelativeDocumentMoniker": "Zadanie_API_Pokoj\\Controllers\\PokojeController.cs",
+              "ToolTip": "C:\\Users\\pawel\\source\\repos\\Zadanie_API_Pokoj\\Zadanie_API_Pokoj\\Controllers\\PokojeController.cs",
+              "RelativeToolTip": "Zadanie_API_Pokoj\\Controllers\\PokojeController.cs",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAQwKkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T10:53:21.491Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

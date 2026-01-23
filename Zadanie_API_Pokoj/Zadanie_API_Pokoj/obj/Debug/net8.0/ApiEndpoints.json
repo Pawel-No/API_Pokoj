@@ -112,6 +112,22 @@
   },
   {
     "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "GetZawartosc",
+    "RelativePath": "api/Pokoje/{id}/zawartosc",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
     "Method": "Search",
     "RelativePath": "api/Pokoje/search",
     "HttpMethod": "GET",
@@ -120,6 +136,32 @@
     "Parameters": [
       {
         "Name": "query",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Zadanie_API_Pokoj.Controllers.PokojeController",
+    "Method": "Filtrowanie",
+    "RelativePath": "api/Pokoje/with",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "maPrzedmioty",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "maDokumenty",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "zKategoriaPrzedmiotow",
         "Type": "System.String",
         "IsRequired": false
       }
